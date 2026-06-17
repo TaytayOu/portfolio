@@ -3,8 +3,6 @@
 Personal portfolio. Terminal / IDE inspired, warm dark theme, bilingual EN / FR.
 Single static HTML file — no build step, no dependencies.
 
-## Live
-Hosted with GitHub Pages → `https://<username>.github.io/<repo>/`
 
 ## Stack
 Plain HTML, CSS and a little vanilla JS. Fonts loaded from Google Fonts
