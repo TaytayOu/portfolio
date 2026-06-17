@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tayssir Ouerghemmi — ~/portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+/* ======================================================================
+   DESIGN TOKENS
+   ====================================================================== */
+:root{
+  /* Warm dark IDE palette */
+  --bg:          #1a1613;     /* deep warm black */
+  --bg-2:        #221c18;     /* panel */
+  --bg-3:        #2b241e;     /* hover / border-ish */
+  --line:        #3a3027;
+  --line-soft:   #2e261f;
+  --ink:         #f4ead8;     /* cream fg */
+  --ink-2:       #d9ccb3;     /* secondary */
+  --ink-3:       #968772;     /* muted */
+  --ink-4:       #6a5e4f;     /* very muted */
+  --accent:      #e07856;     /* terracotta */
+  --accent-2:    #f0a878;     /* soft peach */
+  --accent-ink:  #1a1613;
+  --ok:          #a8c27a;     /* warm sage for "active" accents */
+  --warn:        #e0b050;
+
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+
+  --pad: 24px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+body{
+  min-height:100vh;
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(224,120,86,0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 100%, rgba(240,168,120,0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection{background:var(--accent);color:var(--accent-ink);}
+
+a{color:inherit;text-decoration:none;}
+
+/* ======================================================================
+   TOP CHROME (window bar)
+   ====================================================================== */
+.chrome{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;
+  height:36px;
+  padding:0 14px;
+  background:var(--bg-2);
+  border-bottom:1px solid var(--line);
+  font-size:12px;color:var(--ink-3);
+  gap:14px;
+}
+.lights{display:flex;gap:7px;}
+.light{width:11px;height:11px;border-radius:50%;background:#3a3027;}
+.light.r{background:#e06a5a;}
+.light.y{background:#e0b050;}
+.light.g{background:#a8c27a;}
+.chrome .tab{
+  display:flex;align-items:center;gap:8px;
+  padding:4px 12px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-bottom:none;
+  border-radius:4px 4px 0 0;
+  color:var(--ink);
+  margin-bottom:-1px;
+  position:relative;top:1px;
+}
+.chrome .tab .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+.chrome .spacer{flex:1;}
+.chrome .meta{opacity:0.7;}
+
+/* Language + status bar */
+.statusbar{
+  position:sticky;top:36px;z-index:49;
+  display:flex;align-items:center;
+  height:28px;
+  padding:0 14px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line-soft);
+  font-size:11px;color:var(--ink-3);
+  gap:16px;
+}
+.statusbar .item{display:flex;align-items:center;gap:6px;}
+.statusbar .item .k{color:var(--ink-4);}
+.statusbar .blink{width:7px;height:7px;background:var(--ok);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,60%{opacity:1}70%{opacity:0.3}100%{opacity:1}}
+.statusbar .spacer{flex:1;}
+
+.lang-toggle{
+  display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;
+}
+.lang-toggle button{
+  background:transparent;border:none;color:var(--ink-3);
+  font-family:var(--mono);font-size:10px;padding:3px 8px;cursor:pointer;
+  letter-spacing:0.05em;
+}
+.lang-toggle button.on{background:var(--accent);color:var(--accent-ink);font-weight:600;}
+.lang-toggle button:not(.on):hover{color:var(--ink);}
+
+/* ======================================================================
+   PAGE LAYOUT — editorial CV
+   ====================================================================== */
+.page{
+  max-width:1280px;margin:0 auto;
+  padding:40px var(--pad) 80px;
+}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns: 200px 1fr auto;
+  gap:32px;
+  padding:28px 0 36px;
+  border-bottom:1px solid var(--line);
+  align-items:flex-start;
+}
+.avatar{
+  width:200px;height:240px;
+  background:
+    repeating-linear-gradient(45deg, var(--bg-2) 0, var(--bg-2) 8px, var(--bg-3) 8px, var(--bg-3) 10px);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-4);font-size:10px;letter-spacing:0.2em;
+  text-transform:uppercase;
+  position:relative;
+}
+.avatar::before{
+  content:'';
+  position:absolute;inset:10px;
+  border:1px dashed var(--ink-4);
+  opacity:0.35;
+}
+.avatar span{background:var(--bg);padding:4px 8px;z-index:1;border:1px solid var(--line);}
+
+.hero-main h1{
+  font-family:var(--mono);
+  font-size:clamp(36px,5.5vw,68px);
+  font-weight:700;
+  letter-spacing:-0.04em;
+  line-height:0.95;
+  color:var(--ink);
+}
+.hero-main h1 .amp{color:var(--accent);font-weight:400;}
+.hero-main .sub{
+  margin-top:12px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:22px;
+  color:var(--ink-2);
+  max-width:640px;
+  line-height:1.35;
+}
+.hero-main .tagline{
+  margin-top:22px;
+  display:flex;gap:10px;flex-wrap:wrap;
+  font-size:11px;color:var(--ink-3);
+}
+.hero-main .tagline span{
+  padding:3px 9px;border:1px solid var(--line);
+}
+.hero-main .tagline span.ok{border-color:var(--ok);color:var(--ok);}
+
+.hero-side{
+  font-size:11px;color:var(--ink-3);
+  text-align:right;
+  line-height:1.9;
+  min-width:220px;
+}
+.hero-side .row{display:flex;justify-content:flex-end;gap:10px;}
+.hero-side .k{color:var(--ink-4);}
+.hero-side a:hover{color:var(--accent);}
+.hero-side .sep{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);}
+
+/* SECTION HEADER */
+.sec{
+  padding:48px 0 12px;
+}
+.sec-head{
+  display:flex;align-items:baseline;gap:14px;
+  margin-bottom:22px;
+  border-bottom:1px dashed var(--line);
+  padding-bottom:10px;
+}
+.sec-head .num{color:var(--accent);font-size:12px;font-weight:500;}
+.sec-head h2{
+  font-family:var(--mono);
+  font-size:11px;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.3em;
+  color:var(--ink);
+}
+.sec-head .count{margin-left:auto;color:var(--ink-4);font-size:11px;}
+
+/* ======================================================================
+   PROJECTS — with filters + gif placeholders
+   ====================================================================== */
+.filters{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-bottom:20px;
+  font-size:11px;
+}
+.filter-group{
+  display:flex;align-items:center;gap:6px;
+  padding:4px 10px 4px 0;
+  border-right:1px solid var(--line-soft);
+  margin-right:6px;
+}
+.filter-group:last-of-type{border-right:none;margin-right:0;}
+.filter-group .label{color:var(--ink-4);text-transform:uppercase;letter-spacing:0.1em;font-size:10px;margin-right:4px;}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink-2);
+  font-family:var(--mono);font-size:11px;
+  cursor:pointer;
+  transition:all 0.15s;
+  user-select:none;
+}
+.chip:hover{border-color:var(--accent);color:var(--ink);}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;}
+.chip .n{opacity:0.6;font-size:10px;}
+.chip.on .n{opacity:0.9;}
+
+.projects{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap:1px;
+  background:var(--line-soft);
+  border:1px solid var(--line-soft);
+}
+.proj{
+  grid-column:span 6;
+  background:var(--bg);
+  padding:0;
+  display:flex;flex-direction:column;
+  transition:opacity 0.25s, filter 0.25s;
+}
+.proj.hidden{display:none;}
+.proj[data-featured="true"]{grid-column:span 12;}
+
+.proj .preview{
+  position:relative;
+  aspect-ratio: 16/7;
+  background:var(--bg-2);
+  overflow:hidden;
+  border-bottom:1px solid var(--line-soft);
+}
+.proj[data-featured="true"] .preview{aspect-ratio: 24/7;}
+
+/* Each "gif" is a pure-CSS animated illustration. Placeholder label overlaid. */
+.preview-frame{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);
+  overflow:hidden;
+}
+.preview-label{
+  position:absolute;top:10px;left:10px;
+  font-size:10px;color:var(--ink-4);
+  letter-spacing:0.2em;text-transform:uppercase;
+  background:rgba(26,22,19,0.7);
+  padding:3px 7px;border:1px solid var(--line);
+  z-index:3;
+}
+.preview-rec{
+  position:absolute;top:10px;right:10px;
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;color:var(--accent);
+  z-index:3;
+}
+.preview-rec::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.2s infinite;}
+
+/* --- Project GIF #1 : Tiger compiler — AST building */
+.gif-tiger{background:linear-gradient(180deg,#1a1613,#221a16);}
+.gif-tiger .code{
+  position:absolute;left:24px;top:24px;
+  font-size:11px;line-height:1.6;color:var(--ink-3);
+  white-space:pre;
+}
+.gif-tiger .code .kw{color:var(--accent);}
+.gif-tiger .code .str{color:var(--ok);}
+.gif-tiger .code .cur{
+  display:inline-block;width:7px;height:14px;background:var(--accent);
+  vertical-align:-2px;animation:blink 1s infinite;
+}
+.gif-tiger .ast{
+  position:absolute;right:24px;top:24px;bottom:24px;width:45%;
+  display:flex;align-items:center;justify-content:center;
+}
+.ast-tree{position:relative;width:100%;height:100%;}
+.ast-node{
+  position:absolute;
+  border:1px solid var(--accent);
+  background:var(--bg);
+  padding:3px 8px;font-size:10px;color:var(--accent-2);
+  transform:translate(-50%,-50%);
+  opacity:0;
+  animation:astPop 6s infinite;
+}
+.ast-line{
+  position:absolute;
+  height:1px;background:var(--line);
+  transform-origin:left center;
+  opacity:0;
+  animation:astLine 6s infinite;
+}
+@keyframes astPop{
+  0%,5%{opacity:0;transform:translate(-50%,-50%) scale(0.8);}
+  15%,95%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  100%{opacity:0;}
+}
+@keyframes astLine{
+  0%,10%{opacity:0;transform:scaleX(0);}
+  20%,95%{opacity:0.6;transform:scaleX(1);}
+  100%{opacity:0;}
+}
+
+/* --- Project GIF #2 : OCR neural network — digit recognition */
+.gif-ocr{background:#1a1613;}
+.gif-ocr .grid-ocr{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:grid;grid-template-columns:repeat(9,12px);grid-template-rows:repeat(9,12px);
+  gap:2px;
+}
+.gif-ocr .grid-ocr div{
+  background:var(--bg-3);
+  animation:pixelOn 4s infinite;
+}
+.gif-ocr .readout{
+  position:absolute;right:24px;top:50%;transform:translateY(-50%);
+  font-size:34px;color:var(--accent);font-weight:700;
+  display:flex;gap:10px;
+}
+.gif-ocr .readout span{animation:digitFlip 4s infinite;}
+.gif-ocr .label-small{
+  position:absolute;left:24px;bottom:18px;
+  font-size:10px;color:var(--ink-4);letter-spacing:0.15em;
+}
+@keyframes pixelOn{
+  0%,100%{background:var(--bg-3);}
+  50%{background:var(--accent-2);}
+}
+@keyframes digitFlip{
+  0%,20%{content:'3';opacity:0.3;}
+  25%,45%{opacity:1;}
+  50%,70%{opacity:0.3;}
+  75%,95%{opacity:1;}
+}
+
+/* --- Project GIF #3 : 42sh shell — typing command */
+.gif-sh{background:#1a1613;padding:20px;align-items:flex-start !important;justify-content:flex-start !important;flex-direction:column;}
+.gif-sh .line{
+  font-size:12px;color:var(--ink-2);white-space:pre;line-height:1.7;
+}
+.gif-sh .prompt{color:var(--ok);}
+.gif-sh .typ{color:var(--ink);}
+.gif-sh .out{color:var(--ink-3);padding-left:14px;}
+.gif-sh .cur{
+  display:inline-block;width:8px;height:14px;background:var(--accent);
+  vertical-align:-2px;animation:blink 1s infinite;
+}
+.gif-sh .line-2,.gif-sh .line-3,.gif-sh .line-4{opacity:0;animation:lineIn 5s infinite;}
+.gif-sh .line-2{animation-delay:1s;}
+.gif-sh .line-3{animation-delay:2.2s;}
+.gif-sh .line-4{animation-delay:3.3s;}
+@keyframes lineIn{
+  0%,20%{opacity:0;transform:translateY(4px);}
+  25%,95%{opacity:1;transform:translateY(0);}
+}
+
+/* --- Project GIF #4 : API REST — request/response */
+.gif-api{background:#1a1613;}
+.gif-api .req,.gif-api .res{
+  position:absolute;font-size:11px;padding:8px 12px;
+  border:1px solid var(--line);background:var(--bg-2);
+  font-family:var(--mono);
+}
+.gif-api .req{
+  left:24px;top:30px;color:var(--ink-2);
+  animation:reqSlide 3.5s infinite;
+}
+.gif-api .req .m{color:var(--ok);font-weight:600;}
+.gif-api .res{
+  right:24px;bottom:30px;color:var(--ink-2);
+  animation:resSlide 3.5s infinite;opacity:0;
+}
+.gif-api .res .code{color:var(--accent);}
+.gif-api .arrow{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:20px;color:var(--accent);
+  animation:arrowPulse 3.5s infinite;
+}
+@keyframes reqSlide{
+  0%{opacity:0;transform:translateX(-20px);}
+  15%,100%{opacity:1;transform:translateX(0);}
+}
+@keyframes resSlide{
+  0%,50%{opacity:0;transform:translateX(20px);}
+  65%,100%{opacity:1;transform:translateX(0);}
+}
+@keyframes arrowPulse{
+  0%,40%{opacity:0.2;}
+  50%,60%{opacity:1;}
+  100%{opacity:0.2;}
+}
+
+/* --- Project GIF #5 : Malloc — heap blocks */
+.gif-heap{background:#1a1613;display:flex;align-items:center;justify-content:center;}
+.gif-heap .heap{
+  display:flex;gap:3px;
+}
+.gif-heap .block{
+  width:22px;height:60px;background:var(--bg-3);border:1px solid var(--line);
+  position:relative;
+}
+.gif-heap .block.a{background:var(--accent);border-color:var(--accent);animation:allocPulse 4s infinite;}
+.gif-heap .block.a2{animation-delay:0.3s;}
+.gif-heap .block.a3{animation-delay:0.6s;}
+.gif-heap .block.f{background:var(--bg-3);}
+.gif-heap .label-small{
+  position:absolute;left:24px;bottom:18px;
+  font-size:10px;color:var(--ink-4);letter-spacing:0.15em;
+}
+
+/* --- Project GIF #6 : The Last of Ducks — pixel-art game */
+.gif-duck{
+  background:
+    linear-gradient(180deg, #3a5a2a 0%, #4a6a35 60%, #5a7a40 100%);
+  image-rendering: pixelated;
+}
+.gif-duck .scene{
+  position:absolute;inset:0;
+  display:flex;align-items:flex-end;justify-content:center;
+  overflow:hidden;
+}
+.gif-duck .ground{
+  position:absolute;bottom:0;left:0;right:0;height:30%;
+  background:
+    repeating-linear-gradient(90deg, #3a4a22 0 8px, #455526 8px 16px);
+  border-top:3px solid #2a3a18;
+}
+.gif-duck .ground::before{
+  content:'';position:absolute;top:-4px;left:0;right:0;height:4px;
+  background: repeating-linear-gradient(90deg, #5a7a40 0 6px, #6a8a48 6px 12px);
+}
+.gif-duck .sun{
+  position:absolute;top:18px;right:40px;
+  width:28px;height:28px;background:#f0c878;
+  box-shadow:0 0 0 4px rgba(240,200,120,0.25);
+}
+.gif-duck .cloud{
+  position:absolute;
+  background:#e6d9b8;
+  height:8px;
+  animation:cloudDrift 12s linear infinite;
+}
+.gif-duck .cloud.c1{top:30px;left:60%;width:32px;}
+.gif-duck .cloud.c2{top:50px;left:20%;width:20px;animation-duration:16s;}
+.gif-duck .tree{
+  position:absolute;bottom:22%;width:18px;
+}
+.gif-duck .tree .trunk{width:6px;height:18px;background:#3a2a18;margin:0 auto;}
+.gif-duck .tree .leaves{
+  width:18px;height:24px;background:#2a4a18;
+  box-shadow:
+    -6px 4px 0 #2a4a18,
+    6px 4px 0 #2a4a18,
+    0 -4px 0 #2a4a18;
+}
+.gif-duck .tree.t1{left:18%;bottom:26%;}
+.gif-duck .tree.t2{left:72%;bottom:26%;}
+.gif-duck .duck{
+  position:absolute;bottom:30%;left:30%;
+  width:28px;height:28px;
+  animation:duckHop 1.2s ease-in-out infinite, duckRun 6s linear infinite;
+}
+.gif-duck .duck .body{
+  width:24px;height:18px;background:#f0c878;
+  position:absolute;bottom:4px;left:2px;
+  box-shadow:
+    0 -4px 0 #f0c878, /* head stub */
+    -2px -4px 0 #f0c878,
+    2px -4px 0 #f0c878;
+}
+.gif-duck .duck .bandana{
+  position:absolute;top:2px;left:4px;width:16px;height:4px;background:#c03828;
+}
+.gif-duck .duck .beak{
+  position:absolute;top:8px;left:-4px;width:6px;height:4px;background:#e07856;
+}
+.gif-duck .duck .eye{
+  position:absolute;top:4px;left:10px;width:3px;height:3px;background:#1a1613;
+}
+.gif-duck .duck .foot{
+  position:absolute;bottom:0;width:4px;height:3px;background:#e07856;
+  animation:duckFeet 0.3s steps(2) infinite;
+}
+.gif-duck .duck .foot.l{left:4px;}
+.gif-duck .duck .foot.r{left:16px;animation-delay:0.15s;}
+.gif-duck .enemy{
+  position:absolute;bottom:30%;right:18%;
+  width:16px;height:16px;background:#3a1a1a;
+  box-shadow:-3px 0 0 #3a1a1a, 3px 0 0 #3a1a1a, 0 -3px 0 #3a1a1a;
+  animation:enemyShake 0.8s ease-in-out infinite;
+}
+.gif-duck .enemy::before{
+  content:'';position:absolute;top:3px;left:3px;width:3px;height:3px;background:#e06a5a;
+}
+.gif-duck .enemy::after{
+  content:'';position:absolute;top:3px;right:3px;width:3px;height:3px;background:#e06a5a;
+}
+.gif-duck .hud{
+  position:absolute;top:10px;left:10px;
+  font-family:var(--mono);font-size:10px;color:#f4ead8;
+  text-shadow:1px 1px 0 #1a1613;
+  z-index:3;
+}
+.gif-duck .hud .hp{color:#e06a5a;letter-spacing:0.1em;}
+.gif-duck .hud .lvl{color:#f0c878;letter-spacing:0.1em;}
+@keyframes duckHop{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+@keyframes duckRun{
+  0%{left:20%;}
+  50%{left:55%;}
+  100%{left:20%;}
+}
+@keyframes duckFeet{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-2px);}
+}
+@keyframes enemyShake{
+  0%,100%{transform:translateX(0);}
+  50%{transform:translateX(2px);}
+}
+@keyframes cloudDrift{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-120%);}
+}
+
+@keyframes allocPulse{
+  0%,30%{background:var(--bg-3);border-color:var(--line);}
+  40%,80%{background:var(--accent);border-color:var(--accent);}
+  90%,100%{background:var(--bg-3);border-color:var(--line);}
+}
+
+.proj .meta{
+  padding:18px 22px 22px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.proj .title-row{display:flex;align-items:baseline;gap:10px;justify-content:space-between;}
+.proj h3{
+  font-family:var(--mono);
+  font-size:17px;font-weight:600;color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.proj .year{
+  font-size:11px;color:var(--ink-4);
+}
+.proj p{
+  font-size:13px;color:var(--ink-2);line-height:1.55;
+}
+.proj .stack{
+  display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;
+}
+.proj .stack span{
+  font-size:10px;padding:2px 7px;
+  background:var(--bg-2);color:var(--ink-3);
+  border:1px solid var(--line-soft);
+}
+
+/* ======================================================================
+   EXPERIENCE / EDUCATION — two column list
+   ====================================================================== */
+.xp-grid{
+  display:grid;grid-template-columns: 1fr 1fr;gap:40px;
+}
+.xp-col h3.colhead{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:16px;
+  padding-bottom:8px;border-bottom:1px solid var(--line-soft);
+}
+.xp-item{
+  display:grid;grid-template-columns: 92px 1fr;gap:18px;
+  padding:14px 0;
+  border-bottom:1px dashed var(--line-soft);
+}
+.xp-item:last-child{border-bottom:none;}
+.xp-item .when{
+  font-size:11px;color:var(--ink-4);
+  padding-top:3px;
+}
+.xp-item .what .role{
+  font-size:14px;color:var(--ink);font-weight:500;
+}
+.xp-item .what .org{
+  font-size:12px;color:var(--accent-2);margin-top:2px;
+}
+.xp-item .what .desc{
+  font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.5;
+}
+
+/* ======================================================================
+   SKILLS — terminal output style
+   ====================================================================== */
+.skills-wrap{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:22px 24px;
+  display:grid;grid-template-columns: 1fr 1fr;gap:32px;
+}
+.skills-block h4{
+  font-size:10px;font-weight:600;letter-spacing:0.2em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:12px;
+}
+.skills-block .row{
+  display:grid;grid-template-columns: 100px 1fr;
+  gap:12px;padding:4px 0;
+  font-size:12px;
+  border-bottom:1px dashed var(--line-soft);
+}
+.skills-block .row:last-child{border-bottom:none;}
+.skills-block .row .k{color:var(--ink-4);}
+.skills-block .row .v{color:var(--ink-2);}
+.skills-block .row .v b{color:var(--ink);font-weight:500;}
+
+.langs{
+  display:flex;gap:28px;flex-wrap:wrap;
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft);
+}
+.lang-item{
+  display:flex;flex-direction:column;gap:3px;
+}
+.lang-item .l{font-size:13px;color:var(--ink);}
+.lang-item .lv{font-size:10px;color:var(--ink-4);letter-spacing:0.1em;text-transform:uppercase;}
+.lang-item .bar{
+  display:flex;gap:2px;margin-top:3px;
+}
+.lang-item .bar i{width:10px;height:5px;background:var(--bg-3);}
+.lang-item .bar i.on{background:var(--accent);}
+
+/* ======================================================================
+   ABOUT/CONTACT
+   ====================================================================== */
+.about-grid{
+  display:grid;grid-template-columns: 1.3fr 1fr;gap:40px;
+  align-items:flex-start;
+}
+.about-text{
+  font-family:var(--serif);font-size:20px;line-height:1.5;color:var(--ink-2);
+  text-wrap:pretty;
+}
+.about-text em{color:var(--accent-2);font-style:italic;}
+.about-text .drop{
+  font-family:var(--serif);
+  font-size:58px;float:left;line-height:0.8;
+  margin:8px 10px 0 0;color:var(--accent);font-weight:600;
+}
+.about-side{
+  background:var(--bg-2);border:1px solid var(--line);
+  padding:20px 22px;
+  font-size:12px;
+}
+.about-side .row{
+  display:flex;justify-content:space-between;
+  padding:8px 0;border-bottom:1px dashed var(--line-soft);
+  gap:16px;
+}
+.about-side .row:last-child{border-bottom:none;}
+.about-side .k{color:var(--ink-4);}
+.about-side .v{color:var(--ink);text-align:right;}
+.about-side a.v:hover{color:var(--accent);}
+
+.interests{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.interests span{font-size:11px;padding:3px 9px;border:1px solid var(--line);color:var(--ink-2);}
+
+/* ======================================================================
+   FOOTER
+   ====================================================================== */
+footer{
+  margin-top:80px;padding:22px 0;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  font-size:11px;color:var(--ink-4);
+}
+footer a:hover{color:var(--accent);}
+
+/* ======================================================================
+   TWEAKS PANEL
+   ====================================================================== */
+.tweaks-panel{
+  position:fixed;bottom:16px;right:16px;
+  width:260px;
+  background:var(--bg-2);border:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--ink-2);
+  z-index:100;
+  display:none;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.tweaks-panel.open{display:block;}
+.tweaks-panel .tp-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;
+  background:var(--bg-3);border-bottom:1px solid var(--line);
+}
+.tweaks-panel .tp-head .t{font-weight:600;letter-spacing:0.1em;font-size:10px;text-transform:uppercase;}
+.tweaks-panel .tp-head .x{cursor:pointer;color:var(--ink-3);}
+.tweaks-panel .tp-body{padding:12px;display:flex;flex-direction:column;gap:14px;}
+.tp-row{display:flex;flex-direction:column;gap:6px;}
+.tp-row .lab{font-size:10px;color:var(--ink-4);letter-spacing:0.1em;text-transform:uppercase;}
+.tp-row .opts{display:flex;gap:4px;flex-wrap:wrap;}
+.tp-row .opts button{
+  background:var(--bg);border:1px solid var(--line);
+  color:var(--ink-2);padding:4px 8px;font-size:10px;
+  cursor:pointer;font-family:var(--mono);
+}
+.tp-row .opts button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.tp-swatch{
+  display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line);
+}
+
+/* Variants driven by [data-accent] and [data-density] on <html> */
+html[data-accent="sage"]{ --accent:#a8c27a; --accent-2:#c5d69c; }
+html[data-accent="amber"]{ --accent:#e0b050; --accent-2:#f0c878; }
+html[data-accent="plum"]{ --accent:#c87890; --accent-2:#e0a0b4; }
+html[data-accent="cyan"]{ --accent:#78bcc8; --accent-2:#a0dce4; }
+
+html[data-density="cozy"] .page{padding:56px var(--pad) 100px;}
+html[data-density="cozy"] .sec{padding:64px 0 12px;}
+html[data-density="cozy"] .hero{padding:40px 0 48px;}
+
+html[data-mode="light"]{
+  --bg:#f4ead8; --bg-2:#ebdfca; --bg-3:#ddd0b8;
+  --line:#c8b89d; --line-soft:#d8c9ac;
+  --ink:#1a1613; --ink-2:#3a2d23; --ink-3:#6a5e4f; --ink-4:#968772;
+  --accent-ink:#f4ead8;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero{grid-template-columns: 120px 1fr;}
+  .avatar{width:120px;height:150px;}
+  .hero-side{grid-column:1 / -1;text-align:left;border-top:1px solid var(--line-soft);padding-top:16px;}
+  .hero-side .row{justify-content:flex-start;}
+  .projects .proj,.projects .proj[data-featured="true"]{grid-column:span 12;}
+  .xp-grid,.skills-wrap,.about-grid{grid-template-columns:1fr;gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================================ CHROME ================================ -->
+<div class="chrome">
+  <div class="lights">
+    <div class="light r"></div><div class="light y"></div><div class="light g"></div>
+  </div>
+  <div class="tab"><span class="dot"></span><span>tayssir.portfolio</span></div>
+  <div class="tab" style="background:transparent;border-color:transparent;color:var(--ink-4);">README.md</div>
+  <div class="tab" style="background:transparent;border-color:transparent;color:var(--ink-4);">projects/</div>
+  <div class="spacer"></div>
+  <div class="meta">ln 1 · col 1 · UTF-8</div>
+</div>
+
+<div class="statusbar">
+  <div class="item"><span class="blink"></span><span data-i18n="status">open to internships · spring 2026</span></div>
+  <div class="item"><span class="k">$</span><span>whereis tayssir</span></div>
+  <div class="item" style="color:var(--ink-2)">→ Nanterre, FR</div>
+  <div class="spacer"></div>
+  <div class="item"><span class="k" data-i18n="lang_label">lang:</span></div>
+  <div class="lang-toggle">
+    <button class="on" data-lang="en">EN</button>
+    <button data-lang="fr">FR</button>
+  </div>
+</div>
+
+<!-- ================================ PAGE ================================ -->
+<main class="page">
+
+  <!-- ============= HERO ============= -->
+  <section class="hero">
+    <div class="avatar"><img src="assets/tayssir.png" alt="Tayssir Ouerghemmi" style="width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:2;filter:saturate(0.95) contrast(1.02);"/></div>
+    <div class="hero-main">
+      <h1>Tayssir<br/>Ouerghemmi<span class="amp">_</span></h1>
+      <p class="sub" data-i18n="hero_sub">
+        Engineering student who reads segfaults like horoscopes.
+        Building compilers, shells, and the occasional neural net — mostly to see what breaks.
+      </p>
+      <div class="tagline">
+        <span class="ok" data-i18n="tag_1">● available for internships</span>
+        <span data-i18n="tag_2">EPITA · MSc Computer Engineering</span>
+        <span data-i18n="tag_3">C / C++ / Java / Python</span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="row"><span class="k">loc</span><span>Nanterre, FR</span></div>
+      <div class="row"><span class="k">edu</span><span>EPITA · class of '28</span></div>
+      <div class="row"><span class="k">exch</span><span>Ajman Univ. '25</span></div>
+      <div class="sep">
+        <div class="row"><span class="k">mail</span><a href="mailto:tay.ouerghem@gmail.com">tay.ouerghem@gmail.com</a></div>
+        <div class="row"><span class="k">tel</span><span style="font-family:var(--mono);letter-spacing:0.1em;">+33 ·· ·· ·· ·· ··</span></div>
+        <div class="row"><span class="k">git</span><span>github.com/tayssir</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= ABOUT ============= -->
+  <section class="sec" id="about">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2 data-i18n="sec_about">// about</h2>
+      <span class="count">$ cat about.txt</span>
+    </div>
+    <div class="about-grid">
+      <p class="about-text" data-i18n="about_body">
+        <span class="drop">I</span>'m a computer engineering student at EPITA, currently halfway through
+        a cycle that taught me to love <em>pointer arithmetic</em> and fear undefined behavior.
+        I spend most of my time writing low-level C and C++ — compilers, shells, memory allocators —
+        because I like knowing where every byte lives. When I'm not debugging a segfault, I'm
+        teaching first-years to write their first <em>printf</em>, running in the Nanterre park,
+        or taking photos of cities that look better through a 35mm lens.
+      </p>
+      <aside class="about-side">
+        <div class="row"><span class="k" data-i18n="k_status">status</span><span class="v" style="color:var(--ok);" data-i18n="v_status">● seeking internship</span></div>
+        <div class="row"><span class="k" data-i18n="k_focus">focus</span><span class="v" data-i18n="v_focus">systems, compilers, low-level</span></div>
+        <div class="row"><span class="k" data-i18n="k_loc">location</span><span class="v">Nanterre, FR</span></div>
+        <div class="row"><span class="k" data-i18n="k_remote">remote</span><span class="v" data-i18n="v_remote">yes, gladly</span></div>
+        <div class="row"><span class="k" data-i18n="k_since">coding since</span><span class="v">2020</span></div>
+        <div class="row"><span class="k" data-i18n="k_coffee">coffee</span><span class="v" data-i18n="v_coffee">double espresso, no sugar</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============= PROJECTS ============= -->
+  <section class="sec" id="projects">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2 data-i18n="sec_projects">// projects</h2>
+      <span class="count" id="projCount">5 entries</span>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <span class="label" data-i18n="filter_tech">tech</span>
+        <button class="chip on" data-filter-type="tech" data-value="all">all <span class="n">6</span></button>
+        <button class="chip" data-filter-type="tech" data-value="c">C <span class="n">3</span></button>
+        <button class="chip" data-filter-type="tech" data-value="cpp">C++ <span class="n">1</span></button>
+        <button class="chip" data-filter-type="tech" data-value="java">Java <span class="n">1</span></button>
+        <button class="chip" data-filter-type="tech" data-value="csharp">C# <span class="n">1</span></button>
+        <button class="chip" data-filter-type="tech" data-value="systems">systems <span class="n">3</span></button>
+        <button class="chip" data-filter-type="tech" data-value="ml">ML <span class="n">1</span></button>
+        <button class="chip" data-filter-type="tech" data-value="gamedev">game <span class="n">1</span></button>
+      </div>
+      <div class="filter-group">
+        <span class="label" data-i18n="filter_year">year</span>
+        <button class="chip on" data-filter-type="year" data-value="all">all</button>
+        <button class="chip" data-filter-type="year" data-value="2024">2024</button>
+        <button class="chip" data-filter-type="year" data-value="2025">2025</button>
+        <button class="chip" data-filter-type="year" data-value="2026">2026</button>
+      </div>
+    </div>
+
+    <div class="projects">
+
+      <!-- Featured: Tiger compiler -->
+      <article class="proj" data-featured="true" data-tech="cpp systems" data-year="2026">
+        <div class="preview">
+          <div class="preview-label">preview · tiger.gif</div>
+          <div class="preview-rec">REC</div>
+          <div class="preview-frame gif-tiger">
+            <div class="code"><span class="kw">let</span> <span class="str">var</span> x := 42
+<span class="kw">in</span>
+  <span class="str">print</span>(x + 1)
+<span class="kw">end</span><span class="cur"></span></div>
+            <div class="ast">
+              <div class="ast-tree">
+                <div class="ast-node" style="left:50%;top:15%;animation-delay:0s;">LetExp</div>
+                <div class="ast-node" style="left:25%;top:50%;animation-delay:0.3s;">VarDec</div>
+                <div class="ast-node" style="left:75%;top:50%;animation-delay:0.6s;">CallExp</div>
+                <div class="ast-node" style="left:20%;top:80%;animation-delay:0.9s;">Int(42)</div>
+                <div class="ast-node" style="left:65%;top:80%;animation-delay:1.2s;">OpExp(+)</div>
+                <div class="ast-node" style="left:85%;top:80%;animation-delay:1.5s;">Int(1)</div>
+                <div class="ast-line" style="left:50%;top:18%;width:22%;transform:rotate(55deg);animation-delay:0.15s;"></div>
+                <div class="ast-line" style="left:50%;top:18%;width:30%;transform:rotate(25deg);animation-delay:0.45s;"></div>
+                <div class="ast-line" style="left:25%;top:53%;width:10%;transform:rotate(75deg);animation-delay:0.75s;"></div>
+                <div class="ast-line" style="left:75%;top:53%;width:12%;transform:rotate(65deg);animation-delay:1.05s;"></div>
+                <div class="ast-line" style="left:75%;top:53%;width:15%;transform:rotate(55deg);animation-delay:1.35s;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="title-row">
+            <h3>Tiger Compiler <span style="color:var(--ink-4);font-weight:400;">/ featured</span></h3>
+            <span class="year">2026 · EPITA</span>
+          </div>
+          <p data-i18n="proj_tiger">
+            A full compiler for the Tiger language written in C++ — lexer, parser,
+            AST, binding, type-checker and code generation. The kind of project where
+            you learn that every error message you ever cursed was actually a gift.
+          </p>
+          <div class="stack">
+            <span>C++</span><span>Flex/Bison</span><span>AST</span><span>Type inference</span><span>Codegen</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- OCR -->
+      <article class="proj" data-tech="c ml systems" data-year="2024">
+        <div class="preview">
+          <div class="preview-label">preview · ocr.gif</div>
+          <div class="preview-rec">REC</div>
+          <div class="preview-frame gif-ocr">
+            <div class="grid-ocr" id="ocrGrid"></div>
+            <div class="readout"><span>S</span><span>8</span><span>3</span></div>
+            <div class="label-small">input → mlp → sudoku</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="title-row">
+            <h3>OCR + Neural Net</h3>
+            <span class="year">2024</span>
+          </div>
+          <p data-i18n="proj_ocr">
+            Hand-rolled neural network in pure C — no frameworks, just matrices and
+            backprop. Preprocesses images, recognises characters, then solves the
+            resulting Sudoku grid. Gradient descent taught by trial, error, and NaN.
+          </p>
+          <div class="stack">
+            <span>C</span><span>Image processing</span><span>MLP</span><span>Backprop</span><span>SDL2</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 42sh -->
+      <article class="proj" data-tech="c systems" data-year="2026">
+        <div class="preview">
+          <div class="preview-label">preview · 42sh.gif</div>
+          <div class="preview-rec">REC</div>
+          <div class="preview-frame gif-sh">
+            <div class="line"><span class="prompt">tayssir@42sh ~ $</span> <span class="typ">ls | grep .c | wc -l</span></div>
+            <div class="line line-2 out">47</div>
+            <div class="line line-3"><span class="prompt">tayssir@42sh ~ $</span> <span class="typ">echo $? && exit 0</span></div>
+            <div class="line line-4 out">0<span class="cur"></span></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="title-row">
+            <h3>42sh — POSIX Shell</h3>
+            <span class="year">2026</span>
+          </div>
+          <p data-i18n="proj_sh">
+            A POSIX-compliant shell in C. Handles processes, pipes, redirections,
+            job control and all the quoting rules that make bash a PhD thesis.
+            Now I understand why <code>fork()</code> is funny.
+          </p>
+          <div class="stack">
+            <span>C</span><span>POSIX</span><span>fork/exec</span><span>Pipes</span><span>Lexer</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Yakamon API -->
+      <article class="proj" data-tech="java" data-year="2025">
+        <div class="preview">
+          <div class="preview-label">preview · yakamon.gif</div>
+          <div class="preview-rec">REC</div>
+          <div class="preview-frame gif-api">
+            <div class="req"><span class="m">GET</span> /api/yakamon/25</div>
+            <div class="arrow">→</div>
+            <div class="res">
+              <span class="code">200 OK</span><br/>{ "name": "Pikachu", "hp": 35 }
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="title-row">
+            <h3>Yakamon REST API</h3>
+            <span class="year">2025</span>
+          </div>
+          <p data-i18n="proj_api">
+            A layered REST API in Java (controllers → services → repos), with proper
+            HTTP verbs and a SQL backend. Pokédex energy, enterprise architecture.
+          </p>
+          <div class="stack">
+            <span>Java</span><span>REST</span><span>SQL</span><span>Maven</span><span>Layered arch</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Malloc -->
+      <article class="proj" data-tech="c systems" data-year="2025">
+        <div class="preview">
+          <div class="preview-label">preview · malloc.gif</div>
+          <div class="preview-rec">REC</div>
+          <div class="preview-frame gif-heap">
+            <div class="heap">
+              <div class="block a"></div>
+              <div class="block a a2"></div>
+              <div class="block f"></div>
+              <div class="block a a3"></div>
+              <div class="block f"></div>
+              <div class="block f"></div>
+              <div class="block a" style="animation-delay:0.9s"></div>
+              <div class="block f"></div>
+              <div class="block a" style="animation-delay:1.2s"></div>
+              <div class="block f"></div>
+            </div>
+            <div class="label-small">brk() · mmap() · free list</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="title-row">
+            <h3>malloc() — from scratch</h3>
+            <span class="year">2025</span>
+          </div>
+          <p data-i18n="proj_malloc">
+            A drop-in <code>malloc / free / realloc</code> implementation in C.
+            Manages the heap with a segregated free list, bin-packs small allocs,
+            and only calls <code>brk</code> when it absolutely has to.
+          </p>
+          <div class="stack">
+            <span>C</span><span>Heap mgmt</span><span>Free lists</span><span>syscalls</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Last of Ducks -->
+      <article class="proj" data-tech="csharp gamedev" data-year="2024">
+        <div class="preview">
+          <div class="preview-label">preview · ducks.gif</div>
+          <div class="preview-rec">REC</div>
+          <div class="preview-frame gif-duck">
+            <div class="hud">
+              <div class="hp">♥ ♥ ♥ ♡</div>
+              <div class="lvl">LVL 03 · DUNGEON</div>
+            </div>
+            <div class="scene">
+              <div class="sun"></div>
+              <div class="cloud c1"></div>
+              <div class="cloud c2"></div>
+              <div class="tree t1"><div class="leaves"></div><div class="trunk"></div></div>
+              <div class="tree t2"><div class="leaves"></div><div class="trunk"></div></div>
+              <div class="ground"></div>
+              <div class="duck">
+                <div class="body"></div>
+                <div class="bandana"></div>
+                <div class="beak"></div>
+                <div class="eye"></div>
+                <div class="foot l"></div>
+                <div class="foot r"></div>
+              </div>
+              <div class="enemy"></div>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="title-row">
+            <h3>The Last of Ducks 🦆</h3>
+            <span class="year">2024</span>
+          </div>
+          <p data-i18n="proj_ducks">
+            A 2D pixel-art rogue-like starring a bandana-wearing duck on a quest
+            for vengeance (and bread). Procedural dungeons, permadeath, and a
+            surprising number of explosion sprites for a game about poultry.
+          </p>
+          <div class="stack">
+            <span>C#</span><span>Game dev</span><span>Pixel art</span><span>Rogue-like</span><span>Procedural</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+  <section class="sec" id="experience">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2 data-i18n="sec_xp">// experience &amp; education</h2>
+      <span class="count">$ tail -n 20 career.log</span>
+    </div>
+    <div class="xp-grid">
+      <div class="xp-col">
+        <h3 class="colhead" data-i18n="col_xp">Experience</h3>
+
+        <div class="xp-item">
+          <div class="when">sep '25 →<br/>now</div>
+          <div class="what">
+            <div class="role" data-i18n="xp1_role">Teaching Assistant · C programming</div>
+            <div class="org">EPITA — Villejuif, FR</div>
+            <div class="desc" data-i18n="xp1_desc">Guiding first-year students through their first segfaults. Lab sessions, code reviews, and explaining pointers for the hundredth time.</div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="when">jun – aug<br/>'24</div>
+          <div class="what">
+            <div class="role" data-i18n="xp2_role">Store associate</div>
+            <div class="org">Picard — Puteaux, FR</div>
+            <div class="desc" data-i18n="xp2_desc">Summer job. Learned that frozen-food logistics has more edge cases than most APIs.</div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="when">jun '22</div>
+          <div class="what">
+            <div class="role" data-i18n="xp3_role">Systems observation internship</div>
+            <div class="org">ESA — Paris, FR</div>
+            <div class="desc" data-i18n="xp3_desc">Shadowed systems engineers; came out convinced that rockets and kernels share a surprising amount of vocabulary.</div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="when">nov '20</div>
+          <div class="what">
+            <div class="role" data-i18n="xp4_role">Data-science observation internship</div>
+            <div class="org">Société Générale — La Défense, FR</div>
+            <div class="desc" data-i18n="xp4_desc">First real contact with data pipelines and Python notebooks. Decided code, not finance, was the fun part.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-col">
+        <h3 class="colhead" data-i18n="col_edu">Education</h3>
+
+        <div class="xp-item">
+          <div class="when">sep '23 →<br/>now</div>
+          <div class="what">
+            <div class="role" data-i18n="edu1_role">MSc Computer Engineering</div>
+            <div class="org">EPITA — Le Kremlin-Bicêtre, FR</div>
+            <div class="desc" data-i18n="edu1_desc">Engineering cycle focused on low-level programming, algorithms, systems and software architecture.</div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="when">jan – jun<br/>'25</div>
+          <div class="what">
+            <div class="role" data-i18n="edu2_role">Semester abroad</div>
+            <div class="org">Ajman University — UAE</div>
+            <div class="desc" data-i18n="edu2_desc">Exchange semester focused on computer-science electives, taught in English, 4800 km from home and 40°C warmer.</div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="when">before<br/>'23</div>
+          <div class="what">
+            <div class="role" data-i18n="edu3_role">Scientific baccalauréat · maths / physics / biology</div>
+            <div class="org">France</div>
+            <div class="desc" data-i18n="edu3_desc">Maths, physique-chimie, SVT — zero CS in the curriculum. The years before <code>printf("hello world")</code> still felt like magic.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= SKILLS ============= -->
+  <section class="sec" id="skills">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2 data-i18n="sec_skills">// skills</h2>
+      <span class="count">$ cat /proc/self/skills</span>
+    </div>
+    <div class="skills-wrap">
+      <div class="skills-block">
+        <h4 data-i18n="sk_tech">technical</h4>
+        <div class="row"><span class="k" data-i18n="sk_lang">languages</span><span class="v"><b>C, C++, Java, Python</b>, C#, SQL</span></div>
+        <div class="row"><span class="k" data-i18n="sk_tools">tools</span><span class="v"><b>Git, Linux</b>, CMake, Maven, NumPy, Excel</span></div>
+        <div class="row"><span class="k" data-i18n="sk_notions">notions</span><span class="v">HTML/CSS/JS, FastAPI</span></div>
+        <div class="row"><span class="k" data-i18n="sk_domains">domains</span><span class="v"><b>Compilers, systems, low-level, shells</b></span></div>
+
+        <div class="langs">
+          <div class="lang-item">
+            <div class="l">Français</div>
+            <div class="lv" data-i18n="lvl_native">native</div>
+            <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          </div>
+          <div class="lang-item">
+            <div class="l">English</div>
+            <div class="lv" data-i18n="lvl_fluent">intermediate · B2</div>
+            <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="lang-item">
+            <div class="l">العربية</div>
+            <div class="lv" data-i18n="lvl_int">intermediate · B1</div>
+            <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-block">
+        <h4 data-i18n="sk_soft">soft skills &amp; things I care about</h4>
+        <div class="row"><span class="k" data-i18n="soft_1">curiosity</span><span class="v" data-i18n="soft_1v">will read any man page for fun</span></div>
+        <div class="row"><span class="k" data-i18n="soft_2">rigor</span><span class="v" data-i18n="soft_2v">tests, valgrind, then sleep</span></div>
+        <div class="row"><span class="k" data-i18n="soft_3">autonomy</span><span class="v" data-i18n="soft_3v">happy to own a problem end-to-end</span></div>
+        <div class="row"><span class="k" data-i18n="soft_4">teaching</span><span class="v" data-i18n="soft_4v">explaining things is how I learn them</span></div>
+        <div class="row"><span class="k" data-i18n="soft_5">teamwork</span><span class="v" data-i18n="soft_5v">pair-review, pair-debug, pair-coffee</span></div>
+        <div class="row"><span class="k" data-i18n="soft_6">initiative</span><span class="v" data-i18n="soft_6v">proposes, prototypes, ships</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= CONTACT ============= -->
+  <section class="sec" id="contact">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2 data-i18n="sec_contact">// contact</h2>
+      <span class="count">$ echo $EMAIL</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3 style="font-family:var(--mono);font-size:32px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1.1;">
+          <span data-i18n="contact_h1">Want to work together?</span><br/>
+          <span style="color:var(--accent);" data-i18n="contact_h2">Send bytes.</span>
+        </h3>
+        <p style="margin-top:16px;font-family:var(--serif);font-size:17px;color:var(--ink-2);max-width:520px;text-wrap:pretty;" data-i18n="contact_body">
+          I'm looking for an engineering internship for 2026 — ideally something
+          low-level, infrastructure-shaped, or anywhere compilers are involved.
+          If you have segfaults that need staring at, I'm your person.
+        </p>
+        <div class="interests">
+          <span data-i18n="int_1">running</span>
+          <span data-i18n="int_2">travel</span>
+          <span data-i18n="int_3">film photography</span>
+          <span data-i18n="int_4">man pages</span>
+          <span data-i18n="int_5">long flights</span>
+        </div>
+      </div>
+      <div class="about-side">
+        <div class="row"><span class="k">email</span><a class="v" href="mailto:tay.ouerghem@gmail.com">tay.ouerghem@gmail.com</a></div>
+        <div class="row"><span class="k">phone</span><span class="v" style="color:var(--ink-3);" data-i18n="phone_hidden">on request</span></div>
+        <div class="row"><span class="k">loc</span><span class="v">Nanterre, FR</span></div>
+        <div class="row"><span class="k">github</span><a class="v" href="#">@tayssir</a></div>
+        <div class="row"><span class="k">linkedin</span><a class="v" href="#">/in/tayssir</a></div>
+        <div class="row"><span class="k">cv</span><a class="v" href="#" data-i18n="cv_dl">download · pdf</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <span data-i18n="foot_built">hand-built with HTML, CSS &amp; a bit of JS — no framework harmed.</span>
+    </div>
+    <div>
+      <span>© 2026 Tayssir Ouerghemmi</span> · <span data-i18n="foot_last">last compiled: apr 2026</span>
+    </div>
+  </footer>
+</main>
+
+<!-- ================================ TWEAKS ================================ -->
+<div class="tweaks-panel" id="tweaks">
+  <div class="tp-head">
+    <span class="t">tweaks</span>
+    <span class="x" id="tweaksClose">✕</span>
+  </div>
+  <div class="tp-body">
+    <div class="tp-row">
+      <span class="lab">accent</span>
+      <div class="opts" id="accentOpts">
+        <button data-val="terracotta" class="on"><span class="tp-swatch" style="background:#e07856"></span>terracotta</button>
+        <button data-val="amber"><span class="tp-swatch" style="background:#e0b050"></span>amber</button>
+        <button data-val="sage"><span class="tp-swatch" style="background:#a8c27a"></span>sage</button>
+        <button data-val="plum"><span class="tp-swatch" style="background:#c87890"></span>plum</button>
+        <button data-val="cyan"><span class="tp-swatch" style="background:#78bcc8"></span>cyan</button>
+      </div>
+    </div>
+    <div class="tp-row">
+      <span class="lab">mode</span>
+      <div class="opts" id="modeOpts">
+        <button data-val="dark" class="on">dark</button>
+        <button data-val="light">light (cream)</button>
+      </div>
+    </div>
+    <div class="tp-row">
+      <span class="lab">density</span>
+      <div class="opts" id="densityOpts">
+        <button data-val="dense" class="on">dense</button>
+        <button data-val="cozy">cozy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======================================================================
+   OCR GRID — generate animated pixel grid
+   ====================================================================== */
+(function(){
+  const grid = document.getElementById('ocrGrid');
+  if(!grid) return;
+  // pattern for a rough "3"
+  const pattern = [
+    0,1,1,1,1,1,1,1,0,
+    0,0,0,0,0,0,0,1,0,
+    0,0,0,0,0,0,0,1,0,
+    0,0,1,1,1,1,1,1,0,
+    0,0,0,0,0,0,0,1,0,
+    0,0,0,0,0,0,0,1,0,
+    0,0,0,0,0,0,0,1,0,
+    0,1,1,1,1,1,1,1,0,
+    0,0,0,0,0,0,0,0,0
+  ];
+  pattern.forEach((v,i)=>{
+    const d = document.createElement('div');
+    if(v) d.style.animationDelay = (Math.random()*1.5)+'s';
+    else { d.style.animation='none'; d.style.opacity=0.15; }
+    grid.appendChild(d);
+  });
+})();
+
+/* ======================================================================
+   PROJECT FILTERS
+   ====================================================================== */
+(function(){
+  const state = { tech: 'all', year: 'all' };
+  const chips = document.querySelectorAll('.chip');
+  const projs = document.querySelectorAll('.proj');
+  const count = document.getElementById('projCount');
+
+  function apply(){
+    let visible = 0;
+    projs.forEach(p=>{
+      const tech = p.dataset.tech.split(' ');
+      const year = p.dataset.year;
+      const okTech = state.tech==='all' || tech.includes(state.tech);
+      const okYear = state.year==='all' || year===state.year;
+      const show = okTech && okYear;
+      p.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    count.textContent = visible + (visible===1 ? ' entry' : ' entries');
+  }
+
+  chips.forEach(c=>{
+    c.addEventListener('click',()=>{
+      const type = c.dataset.filterType;
+      const val = c.dataset.value;
+      state[type] = val;
+      document.querySelectorAll('.chip[data-filter-type="'+type+'"]').forEach(x=>x.classList.remove('on'));
+      c.classList.add('on');
+      apply();
+    });
+  });
+})();
+
+/* ======================================================================
+   LANGUAGE TOGGLE — EN / FR
+   ====================================================================== */
+const I18N = {
+  en: {}, // defaults baked into HTML
+  fr: {
+    status: "dispo pour un stage · printemps 2026",
+    lang_label: "langue :",
+    hero_sub: "Étudiant en école d'ingé qui lit les segfaults comme d'autres lisent les horoscopes. Je construis compilateurs, shells, et de temps en temps un réseau de neurones — surtout pour voir ce qui casse.",
+    tag_1: "● disponible en stage",
+    tag_2: "EPITA · Cycle ingénieur info",
+    tag_3: "C / C++ / Java / Python",
+    sec_about: "// à propos",
+    about_body: "Je suis étudiant en cycle ingénieur à EPITA, actuellement à mi-parcours d'un cursus qui m'a appris à aimer l'arithmétique des pointeurs et à redouter les comportements indéfinis. Je passe le plus clair de mon temps à écrire du C et du C++ bas-niveau — compilateurs, shells, allocateurs mémoire — parce que j'aime savoir où vit chaque octet. Quand je ne débug pas un segfault, j'apprends aux première années à écrire leur premier printf, je cours au parc de Nanterre, ou je photographie des villes qui rendent mieux en 35mm.",
+    k_status: "statut",
+    v_status: "● stage recherché",
+    k_focus: "focus",
+    v_focus: "systèmes, compilateurs, bas-niveau",
+    k_loc: "lieu",
+    k_remote: "télétravail",
+    v_remote: "oui, volontiers",
+    k_since: "code depuis",
+    k_coffee: "café",
+    v_coffee: "double expresso, sans sucre",
+    sec_projects: "// projets",
+    filter_tech: "techno",
+    filter_year: "année",
+    proj_tiger: "Un compilateur complet pour le langage Tiger en C++ — lexer, parser, AST, binding, vérification des types et génération de code. Le genre de projet où l'on comprend que chaque message d'erreur qu'on a maudit était en fait un cadeau.",
+    proj_ocr: "Un réseau de neurones fait-maison en C pur — aucun framework, juste des matrices et de la backprop. Prétraite les images, reconnaît les caractères, puis résout la grille de Sudoku obtenue. Descente de gradient apprise par essais, erreurs et NaN.",
+    proj_sh: "Un shell POSIX en C. Gère processus, pipes, redirections, contrôle des jobs et toutes les règles de quoting qui font de bash une thèse de doctorat. Je comprends maintenant pourquoi fork() est drôle.",
+    proj_api: "Une API REST en couches en Java (contrôleurs → services → repos), verbes HTTP propres et backend SQL. L'énergie Pokédex, l'architecture d'entreprise.",
+    proj_malloc: "Une implémentation drop-in de malloc / free / realloc en C. Gère le heap avec des free lists segregées, regroupe les petites allocs et n'appelle brk que quand c'est absolument nécessaire.",
+    sec_xp: "// expérience & formation",
+    col_xp: "Expérience",
+    col_edu: "Formation",
+    xp1_role: "Assistant pédagogique · programmation C",
+    xp1_desc: "J'accompagne les étudiants de première année à travers leurs premiers segfaults. TP, code reviews, et explications sur les pointeurs pour la centième fois.",
+    xp2_role: "Employé de magasin",
+    xp2_desc: "Job d'été. J'y ai appris que la logistique du surgelé a plus d'edge cases que la plupart des APIs.",
+    xp3_role: "Stage d'observation — systèmes",
+    xp3_desc: "Observation d'ingénieurs systèmes ; j'en suis ressorti convaincu que fusées et noyaux partagent beaucoup de vocabulaire.",
+    xp4_role: "Stage d'observation — data science",
+    xp4_desc: "Premier vrai contact avec les pipelines de données et les notebooks Python. Décidé que le code, pas la finance, était la partie fun.",
+    edu1_role: "Cycle ingénieur informatique",
+    edu1_desc: "Cycle ingénieur axé sur la programmation bas-niveau, les algorithmes, les systèmes et l'architecture logicielle.",
+    edu2_role: "Semestre à l'étranger",
+    edu2_desc: "Semestre d'échange centré sur des électifs d'informatique, enseigné en anglais, à 4800 km de la maison et 40°C plus chaud.",
+    edu3_role: "Bac scientifique · maths / physique / SVT",
+    edu3_desc: "Maths, physique-chimie, SVT — zéro informatique au programme. Les années d'avant printf(\"hello world\"), quand tout cela relèverait encore de la magie.",
+    sec_skills: "// compétences",
+    sk_tech: "techniques",
+    sk_lang: "langages",
+    sk_tools: "outils",
+    sk_notions: "notions",
+    sk_domains: "domaines",
+    lvl_native: "natif",
+    lvl_fluent: "intermédiaire · B2",
+    lvl_int: "intermédiaire · B1",
+    sk_soft: "soft skills & ce qui compte pour moi",
+    soft_1: "curiosité",
+    soft_1v: "lit n'importe quelle man page pour le plaisir",
+    soft_2: "rigueur",
+    soft_2v: "tests, valgrind, puis dodo",
+    soft_3: "autonomie",
+    soft_3v: "prend un problème de bout en bout",
+    soft_4: "pédagogie",
+    soft_4v: "expliquer, c'est la façon dont j'apprends",
+    soft_5: "esprit d'équipe",
+    soft_5v: "pair-review, pair-debug, pair-café",
+    soft_6: "force de proposition",
+    soft_6v: "propose, prototype, livre",
+    sec_contact: "// contact",
+    contact_h1: "Envie de travailler ensemble ?",
+    contact_h2: "Envoie des octets.",
+    contact_body: "Je cherche un stage d'ingé pour 2026 — idéalement quelque chose de bas-niveau, lié à l'infrastructure, ou qui implique un compilateur. Si vous avez des segfaults à regarder longtemps, je suis votre personne.",
+    int_1: "course à pied",
+    int_2: "voyages",
+    int_3: "photo argentique",
+    int_4: "man pages",
+    int_5: "longs vols",
+    phone_hidden: "sur demande",
+    cv_dl: "télécharger · pdf",
+    foot_built: "fait main en HTML, CSS et un peu de JS — aucun framework n'a été maltraité.",
+    foot_last: "dernière compilation : avr. 2026"
+  }
+};
+
+(function(){
+  const EN_TEXT = {};
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    EN_TEXT[el.getAttribute('data-i18n')] = el.innerHTML;
+  });
+  I18N.en = EN_TEXT;
+
+  const buttons = document.querySelectorAll('.lang-toggle button');
+  function setLang(lang){
+    buttons.forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+    document.documentElement.lang = lang;
+    const dict = I18N[lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k = el.getAttribute('data-i18n');
+      if(dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    try{ localStorage.setItem('ouerghem_lang', lang); }catch(e){}
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+  // restore
+  let saved = 'en';
+  try{ saved = localStorage.getItem('ouerghem_lang') || 'en'; }catch(e){}
+  if(saved==='fr') setLang('fr');
+})();
+
+/* ======================================================================
+   TWEAKS PANEL
+   ====================================================================== */
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "sage",
+    "mode": "light",
+    "density": "dense"
+  }/*EDITMODE-END*/;
+
+  const state = {...TWEAK_DEFAULTS};
+
+  function applyAll(){
+    if(state.accent==='terracotta') document.documentElement.removeAttribute('data-accent');
+    else document.documentElement.setAttribute('data-accent', state.accent);
+    document.documentElement.setAttribute('data-mode', state.mode);
+    document.documentElement.setAttribute('data-density', state.density);
+  }
+  applyAll();
+
+  function wireGroup(containerId, key){
+    const el = document.getElementById(containerId);
+    if(!el) return;
+    el.querySelectorAll('button').forEach(b=>{
+      b.classList.toggle('on', b.dataset.val === state[key]);
+      b.addEventListener('click', ()=>{
+        state[key] = b.dataset.val;
+        el.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on');
+        applyAll();
+        try{
+          window.parent.postMessage({type:'__edit_mode_set_keys', edits:{[key]: state[key]}}, '*');
+        }catch(e){}
+      });
+    });
+  }
+  wireGroup('accentOpts','accent');
+  wireGroup('modeOpts','mode');
+  wireGroup('densityOpts','density');
+
+  const panel = document.getElementById('tweaks');
+  const closeBtn = document.getElementById('tweaksClose');
+  closeBtn.addEventListener('click', ()=>{
+    panel.classList.remove('open');
+    try{ window.parent.postMessage({type:'__request_edit_mode_off'}, '*'); }catch(e){}
+  });
+
+  // Edit-mode protocol
+  window.addEventListener('message',(e)=>{
+    if(!e.data || typeof e.data !== 'object') return;
+    if(e.data.type==='__activate_edit_mode') panel.classList.add('open');
+    if(e.data.type==='__deactivate_edit_mode') panel.classList.remove('open');
+  });
+  try{
+    window.parent.postMessage({type:'__edit_mode_available'}, '*');
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
